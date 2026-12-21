@@ -7,14 +7,12 @@ interface Props {
 const { person } = Astro.props;
 ---
 
-<li
-  class="w-[min(100%,max(8rem,calc((100%_-_1.25rem)/2)))] sm:w-[calc((100%_-_2.5rem)/3)] sm:max-w-[15rem] xl:max-w-none xl:w-full text-center"
->
+<li class:list={['team-member min-w-0 text-center', person.featured && 'team-director']}>
   <>
     <div
       class:list={[
         'relative pt-14 pb-2 xl:pt-[clamp(2rem,2.92cqw,2.625rem)]',
-        person.image && 'xl:pt-[clamp(2.5rem,3.33cqw,3rem)]',
+        person.featured && 'xl:pt-[clamp(2.5rem,3.33cqw,3rem)]',
       ]}
     >
       <>
@@ -22,7 +20,7 @@ const { person } = Astro.props;
           data-motion-reveal="panel"
           class:list={[
             'absolute top-0 left-0 right-0 h-20 xl:h-[clamp(5rem,7.3cqw,8.4rem)] rounded-[1.25rem]',
-            person.image && 'xl:h-[clamp(5.75rem,8.48cqw,9.75rem)]',
+            person.featured && 'xl:h-[clamp(5.75rem,8.48cqw,9.75rem)]',
           ]}
           style={`background-color:${person.color}`}
         >
@@ -30,7 +28,7 @@ const { person } = Astro.props;
         <div
           class:list={[
             'relative mx-auto flex aspect-square w-[min(6rem,100%)] items-center justify-center rounded-full border-[6px] border-white bg-neutral-300 shadow-md lg:w-[min(clamp(7rem,7.78cqw,9.5rem),100%)]',
-            person.image && 'xl:scale-110',
+            person.featured && 'xl:scale-110',
           ]}
         >
           {
@@ -69,7 +67,7 @@ const { person } = Astro.props;
       data-motion-reveal="rise"
       class:list={[
         'mt-2 [overflow-wrap:anywhere] text-base font-bold lg:text-base xl:text-action',
-        person.image && 'xl:text-detail',
+        person.featured && 'xl:text-detail',
       ]}
     >
       {person.name}

@@ -616,3 +616,40 @@ test('the contact title and its accent label stay aligned without a large gap', 
     expect(alignment.baseline).toBeLessThanOrEqual(1);
   }
 });
+
+test('Dorian Cardozo is centered in the team at every responsive layout', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [
+    280, 320, 390, 480, 639, 640, 768, 900, 1024, 1100, 1279, 1280, 1440, 1828, 1920, 2560,
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./');
+    await expect
+      .poll(
+        () =>
+          page.locator('.team-director').evaluate((director) => {
+            const card = director.getBoundingClientRect();
+            const team = director.parentElement!.getBoundingClientRect();
+            return Math.abs(card.left + card.width / 2 - team.left - team.width / 2);
+          }),
+        { message: `Director centered at ${width}px` },
+      )
+      .toBeLessThanOrEqual(1);
+    await expect(page.locator('.team-director h3')).toHaveText('Dorian Cardozo');
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  await expect
+    .poll(() =>
+      page.locator('.team-director').evaluate((director) => {
+        const card = director.getBoundingClientRect();
+        const team = director.parentElement!.getBoundingClientRect();
+        return Math.abs(card.left + card.width / 2 - team.left - team.width / 2);
+      }),
+    )
+    .toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});

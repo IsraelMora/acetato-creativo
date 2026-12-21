@@ -57,13 +57,69 @@ import { team } from '../../data/team';
       class="team-arrows right hidden xl:block"
     />
   </div>
-  <ul
-    class="team-members flex flex-wrap justify-center gap-x-5 gap-y-9 xl:grid xl:grid-cols-[1fr_1fr_1.154fr_1fr_1fr] xl:gap-x-[4.8cqw]"
-  >
+  <ul class="team-members grid gap-y-9">
     {team.map((person) => <TeamMemberCard person={person} />)}
   </ul>
 </section>
 <style>
+  .team-members {
+    --team-gap: 1.25rem;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(8rem, calc((100% - var(--team-gap)) / 2))), 1fr)
+    );
+    column-gap: var(--team-gap);
+  }
+  .team-members > :global(.team-member) {
+    width: 100%;
+    justify-self: center;
+  }
+  .team-members > :global(.team-director) {
+    grid-column: 1 / -1;
+    width: min(100%, calc((100% - var(--team-gap)) / 2 * 1.12));
+  }
+  @container (max-width: 18rem) {
+    .team-members {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .team-members > :global(.team-director) {
+      width: 100%;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 79.999rem) {
+    .team-members {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .team-members > :global(.team-member) {
+      max-width: 15rem;
+    }
+    .team-members > :global(.team-member:nth-child(1)) {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+    .team-members > :global(.team-director) {
+      grid-area: 1 / 3 / 2 / 5;
+      width: 100%;
+    }
+    .team-members > :global(.team-member:nth-child(2)) {
+      grid-area: 1 / 5 / 2 / 7;
+    }
+    .team-members > :global(.team-member:nth-child(4)) {
+      grid-area: 2 / 2 / 3 / 4;
+    }
+    .team-members > :global(.team-member:nth-child(5)) {
+      grid-area: 2 / 4 / 3 / 6;
+    }
+  }
+  @media (min-width: 80rem) {
+    .team-members {
+      grid-template-columns: 1fr 1fr 1.154fr 1fr 1fr;
+      column-gap: 4.8cqw;
+    }
+    .team-members > :global(.team-director) {
+      grid-column: auto;
+      width: 100%;
+    }
+  }
   .team-outline {
     width: fit-content;
     max-width: 100%;
