@@ -1,0 +1,66 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { heroImage } from '../data/hero-image';
+import Header from '../components/organisms/Header.astro';
+import Footer from '../components/organisms/Footer.astro';
+import Presentation from '../components/organisms/Presentation.astro';
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    {
+      Object.values(heroImage).map(({ src, srcset, sizes, media }) => (
+        <link
+          rel="preload"
+          as="image"
+          href={src}
+          imagesrcset={srcset}
+          imagesizes={sizes}
+          fetchpriority="high"
+          {media}
+        />
+      ))
+    }
+  </Fragment>
+  <Header />
+  <main id="contenido" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+  <Presentation />
+</BaseLayout>
+
+<script>
+  import { initNativeEntrances } from '../lib/entrance';
+
+  const preference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  initNativeEntrances(preference);
+  // The first paint is native CSS. Load scroll choreography when a visitor approaches it.
+  const prepareMotion = () => {
+    if (!preference.matches) {
+      preference.addEventListener('change', prepareMotion, { once: true });
+      return;
+    }
+
+    const listeners = new AbortController();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY > 0 && entries.some((entry) => entry.isIntersecting)) loadMotion();
+      },
+      { rootMargin: '0px 0px 16% 0px' },
+    );
+    const loadMotion = () => {
+      if (!preference.matches || listeners.signal.aborted) return;
+      listeners.abort();
+      observer.disconnect();
+      void import('../lib/motion').then(({ initPageMotion }) => initPageMotion());
+    };
+
+    window.addEventListener('wheel', loadMotion, { passive: true, signal: listeners.signal });
+    window.addEventListener('pointerdown', loadMotion, { passive: true, signal: listeners.signal });
+    window.addEventListener('keydown', loadMotion, { signal: listeners.signal });
+    const marker = document.querySelector('#nosotros .brand-gradient');
+    if (marker) observer.observe(marker);
+  };
+  prepareMotion();
+</script>

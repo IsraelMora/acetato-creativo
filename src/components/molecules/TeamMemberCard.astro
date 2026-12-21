@@ -1,0 +1,84 @@
+---
+import { imageUrl, imageSrcset } from '../../lib/assets';
+import type { TeamMember } from '../../data/team';
+interface Props {
+  person: TeamMember;
+}
+const { person } = Astro.props;
+---
+
+<li
+  class="w-[min(100%,max(8rem,calc((100%_-_1.25rem)/2)))] sm:w-[calc((100%_-_2.5rem)/3)] sm:max-w-[15rem] xl:max-w-none xl:w-full text-center"
+>
+  <>
+    <div
+      class:list={[
+        'relative pt-14 pb-2 xl:pt-[clamp(2rem,2.92cqw,2.625rem)]',
+        person.image && 'xl:pt-[clamp(2.5rem,3.33cqw,3rem)]',
+      ]}
+    >
+      <>
+        <div
+          data-motion-reveal="panel"
+          class:list={[
+            'absolute top-0 left-0 right-0 h-20 xl:h-[clamp(5rem,7.3cqw,8.4rem)] rounded-[1.25rem]',
+            person.image && 'xl:h-[clamp(5.75rem,8.48cqw,9.75rem)]',
+          ]}
+          style={`background-color:${person.color}`}
+        >
+        </div>
+        <div
+          class:list={[
+            'relative mx-auto flex aspect-square w-[min(6rem,100%)] items-center justify-center rounded-full border-[6px] border-white bg-neutral-300 shadow-md lg:w-[min(clamp(7rem,7.78cqw,9.5rem),100%)]',
+            person.image && 'xl:scale-110',
+          ]}
+        >
+          {
+            person.image ? (
+              <img
+                src={imageUrl(`${person.image}.webp`)}
+                data-motion-reveal="pop"
+                srcset={imageSrcset([
+                  [`${person.image}-132.webp`, 132],
+                  [`${person.image}-240.webp`, 240],
+                  [`${person.image}.webp`, 359],
+                ])}
+                sizes="(min-width: 1024px) 112px, 84px"
+                width="359"
+                height="450"
+                class="h-full w-full rounded-full object-cover object-[50%_25%]"
+                alt={`Retrato de ${person.name}`}
+                loading="lazy"
+              />
+            ) : (
+              <img
+                src={imageUrl('avatar-placeholder.webp')}
+                data-motion-reveal="pop"
+                width="128"
+                height="128"
+                alt=""
+                loading="lazy"
+                class="h-full w-full rounded-full object-cover"
+              />
+            )
+          }
+        </div>
+      </>
+    </div>
+    <h3
+      data-motion-reveal="rise"
+      class:list={[
+        'mt-2 [overflow-wrap:anywhere] text-base font-bold lg:text-base xl:text-action',
+        person.image && 'xl:text-detail',
+      ]}
+    >
+      {person.name}
+    </h3>
+    <p
+      data-motion-reveal="rise"
+      class="[overflow-wrap:anywhere] text-sm text-neutral-700 xl:text-caption"
+    >
+      {person.role}
+    </p>
+  </>
+</li>

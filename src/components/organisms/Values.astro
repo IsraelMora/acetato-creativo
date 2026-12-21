@@ -1,0 +1,28 @@
+---
+import { imageUrl } from '../../lib/assets';
+import CompanyValue from '../molecules/CompanyValue.astro';
+import { values } from '../../data/company-values';
+---
+
+<section
+  id="valores"
+  tabindex="-1"
+  aria-label="Misión, visión y valores"
+  data-motion-scene
+  class="relative py-12 lg:pt-9 lg:pb-13"
+>
+  <div
+    class="values-content content-width relative z-10 grid gap-10 lg:gap-[clamp(2.25rem,2.65cqw,3rem)] lg:pl-[5.4cqw] xl:pr-[max(var(--spacing-page-gutter),calc(min(23.4cqw,26.75rem)+var(--spacing-page-gutter)/2-max(0rem,(100cqw-var(--container-content))/2)))]"
+  >
+    {values.map((value) => <CompanyValue value={value} />)}
+  </div>
+  <img
+    src={imageUrl('values-lines.svg')}
+    data-motion-depth="-6"
+    width="428"
+    height="700"
+    alt=""
+    class="pointer-events-none absolute right-0 top-[10%] hidden w-[23.4%] max-w-[26.75rem] xl:block"
+    loading="lazy"
+  />
+</section>

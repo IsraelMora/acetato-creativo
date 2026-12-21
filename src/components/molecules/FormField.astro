@@ -1,0 +1,74 @@
+---
+interface Props {
+  id: string;
+  name?: string;
+  label: string;
+  type: 'text' | 'email' | 'tel' | 'textarea';
+  autocomplete?: string;
+  required?: boolean;
+  maxlength: number;
+}
+const { id, name = id, label, type, autocomplete, required = false, maxlength } = Astro.props;
+---
+
+<div data-motion-reveal="rise">
+  <label for={id} class="mb-2 flex flex-wrap items-center gap-3 lg:gap-5 text-label font-medium">
+    <slot name="icon" />{label}
+  </label>
+  {
+    type === 'textarea' ? (
+      <textarea
+        {id}
+        {name}
+        {required}
+        rows="3"
+        {maxlength}
+        aria-describedby={`${id}-error`}
+        class="form-field"
+      />
+    ) : (
+      <input
+        {id}
+        {name}
+        {type}
+        {autocomplete}
+        {required}
+        {maxlength}
+        aria-describedby={`${id}-error`}
+        class="form-field"
+      />
+    )
+  }
+  <p id={`${id}-error`} class="field-error" hidden></p>
+</div>
+<style>
+  @media (min-width: 1024px) {
+    .form-field {
+      min-height: clamp(3.75rem, 4.44cqw, 5.125rem);
+    }
+  }
+
+  .form-field {
+    width: 100%;
+    border: 1px solid var(--color-field-border);
+    background: white;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    box-shadow: 0 3px 9px #00000010;
+    font-size: 1rem;
+    transition:
+      box-shadow 0.2s,
+      border-color 0.2s;
+  }
+  .form-field:focus-visible {
+    border-color: var(--color-focus);
+  }
+  .form-field[aria-invalid='true'] {
+    border-color: #b42318;
+  }
+  .field-error {
+    color: #a1241a;
+    font-size: 0.875rem;
+    margin-top: 0.4rem;
+  }
+</style>

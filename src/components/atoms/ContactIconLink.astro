@@ -1,0 +1,34 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  src: string;
+  width: number;
+  height: number;
+}
+const { href, label, src, width, height } = Astro.props;
+---
+
+<a {href} class="contact-icon" aria-label={label}>
+  <img {src} {width} {height} alt="" loading="lazy" />
+</a>
+<style>
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+  }
+  .contact-icon:hover {
+    background: #fff1d1;
+  }
+  .contact-icon img {
+    width: auto;
+    height: var(--contact-icon-size, 1.75rem);
+    max-width: var(--contact-icon-size, 1.875rem);
+    object-fit: contain;
+  }
+</style>

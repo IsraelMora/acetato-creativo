@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="1520 4520 240 150" width="240" height="150"><defs><linearGradient x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(148.191,0,0,-148.191,-137.51,-3e-4)" spreadMethod="pad" id="linearGradient564">
+      <stop style="stop-opacity:1;stop-color:#02ffde" offset="0" id="stop563" />
+      <stop style="stop-opacity:1;stop-color:#f70ac3" offset="1" id="stop564" />
+    </linearGradient>
+    </defs><path id="path563" d="M 0,0 -13.754,-15.569 V -26.906 L 10.016,0 -13.756,26.903 V 15.567 Z M -17.511,0 -31.263,-15.569 V -26.906 L -7.494,0 -31.265,26.903 V 15.567 Z M -35.119,0 -48.873,-15.569 V -26.906 L -25.104,0 -48.875,26.903 -48.873,15.567 Z M -52.63,0 -66.382,-15.569 V -26.906 L -42.613,0 -66.382,26.903 V 15.567 Z M -70.625,0 -84.378,-15.569 V -26.906 L -60.607,0 -84.378,26.903 V 15.567 Z m -17.509,0 -13.753,-15.569 V -26.906 L -78.118,0 -101.891,26.903 V 15.567 Z m -17.61,0 -13.753,-15.569 V -26.906 L -95.726,0 l -23.773,26.903 0.002,-11.336 z m -31.264,15.567 V 26.903 L -113.237,0 -137.006,-26.906 -137.008,-15.569 -123.253,0 Z" style="fill:none;stroke:url(#linearGradient564);stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" transform="matrix(1.3333333,0,0,-1.3333333,1715.72,4591.6929)" />
+    </svg>

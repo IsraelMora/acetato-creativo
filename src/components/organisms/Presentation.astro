@@ -1,0 +1,145 @@
+---
+import { ChevronLeft, ChevronRight, X } from '@lucide/astro';
+import { slides } from '../../data/presentation';
+---
+
+<dialog
+  id="corporate-presentation"
+  aria-labelledby="presentation-heading"
+  data-slides={JSON.stringify(slides)}
+  class="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-auto rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-black/75"
+>
+  <div
+    class="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-6"
+  >
+    <h2
+      id="presentation-heading"
+      class="min-w-0 [overflow-wrap:anywhere] font-bold text-base sm:text-lg"
+    >
+      Presentación corporativa
+    </h2>
+    <form method="dialog">
+      <button
+        type="submit"
+        aria-label="Cerrar presentación"
+        class="grid size-12 place-items-center rounded-lg hover:bg-neutral-100 focus-visible:ring-2"
+        ><X size={24} aria-hidden="true" /></button
+      >
+    </form>
+  </div>
+  <figure class="bg-[#f2f2f2] px-3 pt-3 sm:px-6 sm:pt-5">
+    <img
+      id="presentation-image"
+      src={slides[0].src}
+      alt={slides[0].description}
+      width="1400"
+      height="1082"
+      loading="lazy"
+      class="mx-auto block max-h-[65dvh] w-auto max-w-full object-contain"
+    />
+    <figcaption
+      id="presentation-caption"
+      class="py-3 text-center text-sm font-semibold"
+      aria-live="polite"
+    >
+      1 de {slides.length} · {slides[0].title}
+    </figcaption>
+  </figure>
+  <div class="flex flex-wrap justify-between gap-4 px-4 py-4 sm:px-6">
+    <button
+      type="button"
+      data-slide-direction="previous"
+      disabled
+      class="flex flex-wrap justify-center max-w-full min-w-0 min-h-12 items-center gap-2 rounded-lg [overflow-wrap:anywhere] border border-neutral-300 px-[min(1rem,5%)] py-2 text-sm font-semibold transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-45"
+      ><ChevronLeft size={20} aria-hidden="true" />Anterior</button
+    >
+    <button
+      type="button"
+      data-slide-direction="next"
+      class="flex flex-wrap justify-center max-w-full min-w-0 min-h-12 items-center gap-2 rounded-lg [overflow-wrap:anywhere] bg-teal-text px-[min(1rem,5%)] py-2 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45"
+      >Siguiente<ChevronRight size={20} aria-hidden="true" /></button
+    >
+  </div>
+</dialog>
+<script>
+  interface Slide {
+    title: string;
+    description: string;
+    src: string;
+  }
+  const dialog = document.querySelector<HTMLDialogElement>('#corporate-presentation');
+  const trigger = document.querySelector<HTMLAnchorElement>('[data-presentation-trigger]');
+  const image = document.querySelector<HTMLImageElement>('#presentation-image');
+  const caption = document.querySelector<HTMLElement>('#presentation-caption');
+  const previous = document.querySelector<HTMLButtonElement>('[data-slide-direction="previous"]');
+  const next = document.querySelector<HTMLButtonElement>('[data-slide-direction="next"]');
+  if (dialog && trigger && image && caption && previous && next) {
+    const slides: Slide[] = JSON.parse(dialog.dataset.slides ?? '[]');
+    let current = 0;
+    let revision = 0;
+    let slideAnimation: Animation | undefined;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    motionPreference.addEventListener('change', () => {
+      if (!motionPreference.matches) slideAnimation?.cancel();
+    });
+    const show = (index: number) => {
+      const slide = slides[index];
+      if (!slide) return;
+      const request = ++revision;
+      current = index;
+      image.src = slide.src;
+      image.alt = slide.description;
+      caption.textContent = `${current + 1} de ${slides.length} · ${slide.title}`;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      slideAnimation?.cancel();
+      if (dialog.open && motionPreference.matches) {
+        void image
+          .decode()
+          .then(() => {
+            if (request !== revision || !dialog.open || !motionPreference.matches) return;
+            slideAnimation = image.animate(
+              [
+                { opacity: 0.45, scale: 0.985 },
+                { opacity: 1, scale: 1 },
+              ],
+              { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+            );
+          })
+          .catch(() => {
+            /* Native image fallback remains available. */
+          });
+      }
+    };
+    trigger.addEventListener('click', (event) => {
+      if (
+        typeof dialog.showModal !== 'function' ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      event.preventDefault();
+      show(0);
+      dialog.showModal();
+    });
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + 1);
+      }
+    });
+    dialog.addEventListener('close', () => {
+      revision++;
+      slideAnimation?.cancel();
+      trigger.focus();
+    });
+  }
+</script>

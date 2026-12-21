@@ -1,0 +1,129 @@
+---
+import { imageUrl, imageSrcset } from '../../lib/assets';
+---
+
+<section
+  id="nosotros"
+  tabindex="-1"
+  class="relative lg:-mt-[clamp(6.25rem,10cqw,10.625rem)]"
+  aria-labelledby="about-heading"
+>
+  <div
+    data-motion-scene
+    class="content-width grid grid-cols-1 items-center gap-8 pb-12 md:grid-cols-[.85fr_1.05fr] md:pb-20"
+  >
+    <div class="min-w-0 order-first md:order-last max-w-[clamp(40.625rem,46cqw,52.5rem)]">
+      <h2 id="about-heading" class="leading-none font-black">
+        <span
+          data-motion-reveal="title"
+          class="flex flex-wrap items-center gap-3 lg:gap-6 text-[clamp(2.9rem,15.5cqw,3.8rem)] md:text-[clamp(3.8rem,8cqw,8rem)] lg:text-[clamp(5.8rem,9.5cqw,10.5rem)] text-cyan-text tracking-tight"
+          ><span class="min-w-0 [overflow-wrap:anywhere]">SOMOS</span>
+          <span
+            class="bg-yellow-brand text-ink text-[clamp(1.1rem,2.9cqw,3rem)] px-2 py-3 lg:min-h-[clamp(7rem,11.46cqw,13.125rem)] lg:-translate-y-[3.5cqw] lg:flex lg:items-center lg:justify-center [writing-mode:vertical-rl] rotate-180"
+            >una</span
+          ></span
+        ><span
+          data-motion-reveal="title"
+          class="block text-right [overflow-wrap:anywhere] text-[clamp(2rem,4.2cqw,4rem)] lg:text-[clamp(2.75rem,4.4cqw,5rem)] lg:-mt-4 lg:pr-6 text-slate-brand"
+          >Agencia</span
+        ><span
+          data-motion-reveal="title"
+          class="block text-right [overflow-wrap:anywhere] text-[clamp(1rem,1.5cqw,1.6rem)] text-teal-text font-semibold lg:pr-6"
+          >Creativa</span
+        >
+      </h2>
+      <p
+        data-motion-reveal="rise"
+        class="mt-5 [overflow-wrap:anywhere] text-base font-medium leading-relaxed sm:text-lg lg:text-lead lg:max-w-[62ch]"
+      >
+        Con más de <strong>25</strong> años de experiencia en el área de <strong
+          >Publicidad y Marketing Digital y Artes Gráficas</strong
+        >, caracterizada por impulsar marcas excepcionales a través del buen diseño y las mejores
+        estrategias de comunicación.
+      </p>
+      <div data-motion-reveal="line" class="brand-gradient mt-3 h-2"></div>
+    </div>
+    <div
+      data-motion-depth="3"
+      data-motion-depth-compact="1.8"
+      class="pen-art relative order-last md:order-first max-w-[40.625rem] mx-auto w-full lg:max-w-none lg:translate-y-[6cqw]"
+    >
+      <img
+        src={imageUrl('pen-art.webp')}
+        srcset={imageSrcset([
+          ['pen-art-360.webp', 360],
+          ['pen-art-600.webp', 600],
+          ['pen-art.webp', 800],
+        ])}
+        sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 42vw, 44vw"
+        width="800"
+        height="690"
+        alt=""
+        class="pen-illustration w-full"
+        loading="lazy"
+      /><a
+        href={imageUrl('presentation-1.webp')}
+        data-presentation-trigger
+        aria-haspopup="dialog"
+        title="Ver presentación corporativa"
+        class="presentation-play absolute rounded-full transition-transform duration-300 motion-safe:hover:scale-110 motion-safe:focus-visible:scale-110 focus-visible:ring-2"
+        aria-label="Ver presentación corporativa"
+      >
+        <span class="play-art" aria-hidden="true">
+          <img
+            src={imageUrl('pen-art.webp')}
+            srcset={imageSrcset([
+              ['pen-art-360.webp', 360],
+              ['pen-art-600.webp', 600],
+              ['pen-art.webp', 800],
+            ])}
+            sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 42vw, 44vw"
+            width="800"
+            height="690"
+            alt=""
+            loading="lazy"
+          />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pen-illustration {
+    /* The original artwork has a separate circular playback control at this position. */
+    mask-image: radial-gradient(ellipse 14% 16.24% at 68.5% 17.4%, transparent 99%, black 100%);
+  }
+  .presentation-play {
+    left: 68.5%;
+    top: 17.4%;
+    width: 28%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    transform-origin: center;
+  }
+  .play-art {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .play-art img {
+    position: absolute;
+    width: calc(100% / 0.28);
+    max-width: none;
+    height: auto;
+    left: calc((0.5 - 0.685 / 0.28) * 100%);
+    top: calc((0.5 - 0.174 * 690 / 800 / 0.28) * 100%);
+  }
+
+  .pen-art {
+    --edge-offset: calc(
+      max(0rem, (100cqw - var(--container-content)) / 2) + var(--spacing-page-gutter)
+    );
+    margin-inline-start: calc(-1 * var(--edge-offset));
+    width: calc(100% + var(--edge-offset));
+  }
+</style>

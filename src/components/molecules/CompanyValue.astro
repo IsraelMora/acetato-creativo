@@ -1,0 +1,40 @@
+---
+import { imageUrl } from '../../lib/assets';
+import type { values } from '../../data/company-values';
+interface Props {
+  value: (typeof values)[number];
+}
+const { value } = Astro.props;
+---
+
+<article
+  class="flex items-start gap-[min(1.25rem,5vw)] sm:items-center sm:gap-7 lg:gap-6 max-w-[clamp(63.125rem,70cqw,78rem)]"
+>
+  <>
+    <img
+      src={imageUrl(`${value.image}.webp`)}
+      data-motion-reveal="pop"
+      width="225"
+      height="250"
+      alt=""
+      loading="lazy"
+      class="w-[min(5rem,34%)] sm:w-32 lg:w-[clamp(8rem,12.5cqw,14.0625rem)] shrink-0 drop-shadow-sm"
+    />
+    <div class="min-w-0 [overflow-wrap:anywhere]">
+      <>
+        <h3 data-motion-reveal="title" class="font-bold text-xl lg:text-card-title">
+          {value.title}
+        </h3>
+        <p
+          data-motion-reveal="rise"
+          class:list={[
+            'mt-1 text-base md:text-lg lg:text-body-copy font-medium leading-relaxed lg:max-w-[65ch]',
+            value.image !== 'mission' && 'lg:tracking-[.018em]',
+          ]}
+        >
+          {value.description}
+        </p>
+      </>
+    </div>
+  </>
+</article>

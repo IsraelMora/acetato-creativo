@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { imageUrl } from '../lib/assets';
+import regularFont from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import blackFont from '@fontsource/poppins/files/poppins-latin-900-normal.woff2?url';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Acetato Creativo | Agencia creativa',
+  description = 'Agencia de publicidad, marketing digital y artes gráficas. Más de 25 años impulsando marcas con creatividad y calidad profesional.',
+} = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#00b1b2" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {
+      canonical && (
+        <>
+          <link rel="canonical" href={canonical.href} />
+          <meta property="og:url" content={canonical.href} />
+          <meta
+            property="og:image"
+            content={new URL(imageUrl('presentation-1.webp'), canonical).href}
+          />
+          <meta property="og:image:alt" content="Presentación de Acetato Creativo" />
+        </>
+      )
+    }
+    <link rel="icon" type="image/png" sizes="48x48" href={imageUrl('favicon.png')} />
+    <slot name="head" />
+    <link rel="preload" as="font" type="font/woff2" href={regularFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={blackFont} crossorigin="anonymous" />
+    <title>{title}</title>
+  </head>
+  <body
+    style={{
+      '--paper-image-desktop': `url('${imageUrl('paper.webp')}')`,
+      '--paper-image-compact': `url('${imageUrl('paper-720.webp')}')`,
+    }}
+  >
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-3 focus:left-3 focus:bg-white focus:p-3"
+      >Saltar al contenido</a
+    >
+    <slot />
+  </body>
+</html>

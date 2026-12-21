@@ -1,0 +1,191 @@
+/* Native brand entrance and feedback. Layout stays in the component styles. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-wordmark],
+  #menu-toggle {
+    animation: navigation-enter 600ms var(--ease-emphasized) backwards;
+  }
+  @media (min-width: 64rem) {
+    #main-menu > li {
+      animation: navigation-enter 650ms var(--ease-emphasized) backwards;
+    }
+    #main-menu > li:nth-child(2) {
+      animation-delay: 80ms;
+    }
+    #main-menu > li:nth-child(3) {
+      animation-delay: 160ms;
+    }
+    #main-menu > li:nth-child(4) {
+      animation-delay: 240ms;
+    }
+  }
+  .nav-link[aria-current='location']::after {
+    animation: brand-line 300ms var(--ease-emphasized) backwards;
+  }
+  .contact-icon img,
+  #contact-form label svg {
+    transition:
+      scale 280ms var(--ease-emphasized),
+      rotate 280ms var(--ease-emphasized);
+  }
+  .contact-icon:focus-visible img,
+  #contact-form div:focus-within > label svg {
+    scale: 1.12;
+    rotate: -5deg;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-icon:hover img {
+      scale: 1.12;
+      rotate: -5deg;
+    }
+  }
+  #hero-heading[data-motion-entered] {
+    animation: brand-headline 700ms var(--ease-emphasized) backwards;
+  }
+  .monogram[data-motion-entered] {
+    animation: brand-monogram 1050ms var(--ease-emphasized) 80ms backwards;
+  }
+  [data-motion-bars][data-motion-entered] > span {
+    transform-origin: left center;
+    animation: brand-line 650ms var(--ease-emphasized) 190ms backwards;
+  }
+  [data-motion-bars][data-motion-entered] > span:nth-child(2) {
+    animation-delay: 290ms;
+  }
+  [data-motion-bars][data-motion-entered] > span:nth-child(3) {
+    animation-delay: 390ms;
+  }
+  [data-motion-bars][data-motion-entered] > span:nth-child(4) {
+    animation-delay: 490ms;
+  }
+  [data-motion-cta][data-motion-entered] {
+    animation: brand-action 450ms var(--ease-emphasized) 420ms backwards;
+  }
+  [data-motion-entered]:not([data-motion-visible]),
+  [data-motion-entered]:not([data-motion-visible]) > span {
+    animation-play-state: paused;
+  }
+  [data-motion-cta]:focus-visible {
+    animation: none;
+  }
+
+  [data-motion-cta] svg,
+  .nav-link img,
+  .service-link img {
+    transition:
+      translate 240ms var(--ease-emphasized),
+      rotate 260ms var(--ease-emphasized),
+      scale 260ms var(--ease-emphasized);
+  }
+
+  [data-motion-cta]:focus-visible svg {
+    translate: 0 0.2rem;
+  }
+  .service-link:focus-visible img {
+    scale: 1.05;
+    rotate: -4deg;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-motion-cta]:hover svg {
+      translate: 0 0.2rem;
+    }
+    .nav-link:hover img {
+      translate: 0 -0.2rem;
+    }
+    .service-link:hover img {
+      scale: 1.05;
+      rotate: -4deg;
+    }
+  }
+
+  #corporate-presentation[open] {
+    animation: dialogue-enter 320ms var(--ease-emphasized) both;
+  }
+  #corporate-presentation[open]::backdrop {
+    animation: backdrop-enter 240ms ease-out both;
+  }
+  .field-error:not([hidden]) {
+    animation: field-feedback 200ms var(--ease-emphasized) both;
+  }
+  @media (max-width: 63.999rem) {
+    #menu-toggle[aria-expanded='true'] + #main-menu {
+      animation: navigation-enter 240ms var(--ease-emphasized) both;
+    }
+  }
+}
+
+@keyframes dialogue-enter {
+  from {
+    translate: 0 0.8rem;
+    scale: 0.98;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes field-feedback {
+  from {
+    translate: 0 -0.2rem;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes navigation-enter {
+  from {
+    translate: 0 -0.4rem;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes brand-headline {
+  from {
+    translate: 0 0.6rem;
+    opacity: 0.88;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes brand-monogram {
+  from {
+    translate: 0 3%;
+    scale: 0.9;
+    opacity: 0.4;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes brand-line {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes brand-action {
+  from {
+    translate: 0 0.35rem;
+    opacity: 0.85;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,7 @@
+/* Capture complete document sections without the floating navigation covering them. */
+header {
+  position: static !important;
+}
+html {
+  scroll-behavior: auto !important;
+}

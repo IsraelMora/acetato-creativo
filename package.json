@@ -1,0 +1,44 @@
+{
+  "name": "acetato-creativo",
+  "version": "1.0.0",
+  "description": "Sitio web de Acetato Creativo",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write src tests playwright.config.ts astro.config.mjs",
+    "format:check": "prettier --check src tests playwright.config.ts astro.config.mjs",
+    "test:e2e": "playwright test --project=chromium --project=firefox",
+    "test:visual": "playwright test --project=chromium tests/visual.spec.ts",
+    "test:webkit": "playwright test --project=webkit"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@lucide/astro": "^1.94.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "gsap": "3.15.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^24.13.6",
+    "axe-core": "^4.13.0",
+    "prettier": "^3.3.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
+}

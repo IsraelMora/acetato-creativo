@@ -1,0 +1,165 @@
+---
+import { imageUrl, imageSrcset } from '../../lib/assets';
+import { ArrowDown } from '@lucide/astro';
+import { heroImage } from '../../data/hero-image';
+---
+
+<section
+  data-motion-scene
+  id="inicio"
+  tabindex="-1"
+  class="relative isolate"
+  aria-labelledby="hero-heading"
+>
+  <picture class="hero-background absolute -z-10 inset-0 block" aria-hidden="true">
+    <source
+      media={heroImage.portrait.media}
+      srcset={heroImage.portrait.srcset}
+      sizes={heroImage.portrait.sizes}
+    />
+    <img
+      src={heroImage.landscape.src}
+      srcset={heroImage.landscape.srcset}
+      sizes={heroImage.landscape.sizes}
+      width="1650"
+      height="1200"
+      alt=""
+      fetchpriority="high"
+      loading="eager"
+      data-motion-depth="8"
+      data-motion-depth-compact="zoom"
+      class="hero-photo"
+    />
+  </picture>
+  <div
+    class="hero-content content-width relative grid grid-cols-1 min-h-[26.25rem] items-start gap-6 pt-16 pb-20 md:grid-cols-[1.03fr_1fr] md:pt-20 lg:min-h-[clamp(41.25rem,59.4cqw,90rem)] lg:pt-[6cqw]"
+  >
+    <div class="relative z-10 min-w-0 text-white">
+      <h1
+        id="hero-heading"
+        data-motion-entry
+        class="text-[clamp(2.15rem,4.6cqw,4.7rem)] leading-[1.18] tracking-tight [overflow-wrap:anywhere]"
+      >
+        Bienvenidos a tu <strong class="block font-black">Agencia Creativa</strong>
+      </h1>
+      <div
+        data-motion-entry
+        data-motion-bars
+        class="mt-7 flex max-w-[38.75rem] gap-4"
+        aria-hidden="true"
+      >
+        <span class="h-1 flex-1 bg-cyan-brand"></span><span class="h-1 flex-1 bg-pink-brand"
+        ></span><span class="h-1 flex-1 bg-yellow-brand"></span><span class="h-1 flex-1 bg-white"
+        ></span>
+      </div>
+      <a
+        href="#nosotros"
+        data-motion-entry
+        data-motion-cta
+        class="mt-10 inline-flex max-w-full min-h-12 items-center gap-2 rounded-full border border-white/70 px-[min(1.25rem,8%)] py-3 [overflow-wrap:anywhere] text-sm font-semibold bg-black/30 transition hover:bg-white hover:text-ink"
+        >Conócenos <ArrowDown size={17} /></a
+      >
+      <img
+        src={imageUrl('hero-circles.svg')}
+        data-motion-depth="5"
+        loading="lazy"
+        alt=""
+        width="230"
+        height="245"
+        class="hero-circles pointer-events-none absolute top-full mt-6 hidden w-[12.6cqw] max-w-[14.375rem] xl:block"
+      />
+    </div>
+    <img
+      src={imageUrl('monogram.webp')}
+      srcset={imageSrcset([
+        ['monogram-320.webp', 320],
+        ['monogram-560.webp', 560],
+        ['monogram.webp', 760],
+      ])}
+      sizes="(max-width: 767px) 280px, (max-width: 1023px) 44vw, 600px"
+      width="760"
+      height="560"
+      alt="Símbolo AC de Acetato Creativo"
+      data-motion-entry
+      class="monogram mx-auto w-full max-w-[clamp(37.5rem,41.67cqw,56.25rem)] lg:-ml-[1.5cqw] self-start drop-shadow-md"
+    />
+  </div>
+  <img
+    src={imageUrl('hero-arrows.svg')}
+    data-motion-depth="4"
+    loading="lazy"
+    alt=""
+    width="328"
+    height="200"
+    class="hero-arrows pointer-events-none absolute right-0 top-[63%] hidden w-[17.9%] max-w-[20.5rem] xl:block"
+  />
+  <img
+    src={imageUrl('hero-dots.svg')}
+    data-motion-depth="-5"
+    loading="lazy"
+    alt=""
+    width="535"
+    height="410"
+    class="pointer-events-none absolute left-[5.75%] bottom-[-3.5%] hidden w-[29.3%] max-w-[33.4375rem] xl:block"
+  />
+</section>
+<style>
+  .hero-circles {
+    left: calc(
+      -1 * (max(0rem, (100cqw - var(--container-content)) / 2) + var(--spacing-page-gutter))
+    );
+  }
+  .hero-background {
+    overflow: clip;
+    background: #101214;
+    clip-path: polygon(0 0, 87.8% 0, 0 100%);
+  }
+  .hero-photo {
+    position: absolute;
+    width: 101%;
+    max-width: none;
+    height: auto;
+    left: -13.09cqw;
+    top: -13.37cqw;
+  }
+  .monogram {
+    transform: translateY(-0.5rem);
+  }
+  @media (min-width: 1024px) {
+    /* Keep the two-line brand heading within its grid column when the content width is capped. */
+    #hero-heading {
+      font-size: min(
+        clamp(2.6rem, 4.85cqw, 6rem),
+        calc(
+          (min(100cqw, var(--container-content)) - 2 * var(--spacing-page-gutter) - 1.5rem) * 0.056
+        )
+      );
+    }
+    .monogram {
+      transform: translateY(-1.5625rem);
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-background {
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-background {
+      clip-path: polygon(0 0, 100% 0, 100% 46%, 0 85%);
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      object-fit: cover;
+      object-position: center;
+    }
+    .monogram {
+      max-width: min(100%, 17.5rem);
+      margin-top: 0.625rem;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import { imageUrl } from '../../lib/assets';
+import TeamMemberCard from '../molecules/TeamMemberCard.astro';
+import { team } from '../../data/team';
+---
+
+<section
+  class="team-section content-width py-12 xl:pt-[clamp(4rem,4.4cqw,5rem)] xl:pb-8 xl:px-[3.65cqw]"
+  aria-labelledby="team-heading"
+>
+  <div
+    data-motion-scene
+    class="relative mx-auto mb-14 w-fit max-w-full xl:mb-[clamp(3rem,calc(3rem+(100cqw-90rem)*.07),5rem)] xl:w-[min(62%,68rem)]"
+  >
+    <div
+      class="absolute -top-6 right-[15%] flex items-center gap-3 xl:top-1 xl:right-[18%]"
+      aria-hidden="true"
+    >
+      <span
+        data-motion-reveal="pop"
+        class="size-4 xl:size-[clamp(1rem,1.65cqw,1.875rem)] rounded-full bg-cyan-brand"
+      ></span><span
+        data-motion-reveal="pop"
+        class="size-3 xl:size-[clamp(.75rem,1.12cqw,1.25rem)] rounded-full bg-pink-brand"
+      ></span><span
+        data-motion-reveal="pop"
+        class="size-3 xl:size-[clamp(.75rem,1.12cqw,1.25rem)] rounded-full bg-yellow-brand"></span>
+    </div>
+    <h2
+      id="team-heading"
+      aria-label="Nuestro equipo"
+      class="[overflow-wrap:anywhere] font-extrabold tracking-[-.04em] leading-[.92] text-[clamp(2.7rem,7.8cqw,8rem)] xl:text-[clamp(5rem,10.2cqw,11rem)]"
+    >
+      <span data-motion-reveal="title" class="relative z-10 block text-[.73em] xl:text-[.65em]"
+        >NUESTRO</span
+      ><span
+        data-motion-reveal="title"
+        class="team-outline relative block pl-[.5em] xl:pl-[1.7em] xl:-mt-[.22em]">EQUIPO</span
+      >
+    </h2>
+    <img
+      src={imageUrl('team-arrows-left.svg')}
+      data-motion-depth="-9"
+      loading="lazy"
+      width="220"
+      height="150"
+      alt=""
+      class="team-arrows left hidden xl:block"
+    />
+    <img
+      src={imageUrl('team-arrows-right.svg')}
+      data-motion-depth="9"
+      loading="lazy"
+      width="240"
+      height="150"
+      alt=""
+      class="team-arrows right hidden xl:block"
+    />
+  </div>
+  <ul
+    class="team-members flex flex-wrap justify-center gap-x-5 gap-y-9 xl:grid xl:grid-cols-[1fr_1fr_1.154fr_1fr_1fr] xl:gap-x-[4.8cqw]"
+  >
+    {team.map((person) => <TeamMemberCard person={person} />)}
+  </ul>
+</section>
+<style>
+  .team-outline {
+    width: fit-content;
+    max-width: 100%;
+    color: transparent;
+    -webkit-text-stroke: max(1.4px, 0.014em) #191919;
+    isolation: isolate;
+  }
+  .team-outline::before {
+    content: '';
+    position: absolute;
+    height: 0.3em;
+    bottom: 0.01em;
+    left: 1.4em;
+    right: 0.9em;
+    background: #a1a1a1a6;
+    z-index: -1;
+  }
+  .team-arrows {
+    position: absolute;
+    bottom: 4%;
+    width: 22%;
+  }
+  .team-arrows.left {
+    left: -30%;
+  }
+  .team-arrows.right {
+    right: -30%;
+  }
+
+  @media (max-width: 1279px) {
+    .team-outline::before {
+      height: 0.23em;
+    }
+  }
+</style>

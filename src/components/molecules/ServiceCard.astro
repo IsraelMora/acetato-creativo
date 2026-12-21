@@ -1,0 +1,39 @@
+---
+import { imageUrl } from '../../lib/assets';
+import type { services } from '../../data/services';
+interface Props {
+  service: (typeof services)[number];
+}
+const { service } = Astro.props;
+---
+
+<li
+  data-motion-reveal="rise"
+  class="min-w-0 w-full xl:max-w-[clamp(19.375rem,21.5cqw,28rem)] xl:even:justify-self-end"
+>
+  <a
+    href="#contacto"
+    data-service={service.name}
+    style={`--service-color:${service.color}`}
+    class="service-link flex min-h-[4.75rem] items-center xl:relative xl:pl-[clamp(3rem,5cqw,5rem)] xl:min-h-[clamp(4.75rem,5.83cqw,6.75rem)] xl:ml-[clamp(1.5rem,2.78cqw,2.5rem)] rounded-2xl border-2 border-[var(--service-color)] bg-white pr-4 min-[390px]:max-sm:pr-2 shadow-[0_4px_12px_#00000014] transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
+  >
+    <>
+      <img
+        src={imageUrl(`${service.asset}.webp`)}
+        width="160"
+        height="160"
+        alt=""
+        loading="lazy"
+        class="-ml-1 mr-3 h-auto w-[min(4rem,35%)] min-[390px]:max-sm:mr-1 min-[390px]:max-sm:w-[min(2.75rem,35%)] shrink-0 rounded-full object-contain drop-shadow-sm xl:absolute xl:top-1/2 xl:left-0 xl:-translate-y-1/2 xl:size-[clamp(4.5rem,8.33cqw,8.75rem)] xl:-ml-[clamp(2.25rem,4.17cqw,4.375rem)]"
+      />
+      <span
+        class:list={[
+          'min-w-0 [overflow-wrap:anywhere] text-sm font-bold uppercase leading-tight sm:text-sm xl:text-control',
+          service.asset === 'marketing' && 'xl:max-w-[11ch]',
+        ]}
+      >
+        {service.name}
+      </span>
+    </>
+  </a>
+</li>

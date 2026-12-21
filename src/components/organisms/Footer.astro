@@ -1,0 +1,161 @@
+---
+import { imageUrl, imageSrcset } from '../../lib/assets';
+import { contact, contactEmail } from '../../data/contact';
+import ContactIconLink from '../atoms/ContactIconLink.astro';
+
+const [emailAccount, emailDomain] = contactEmail.split('@');
+---
+
+<footer data-motion-scene class="relative isolate overflow-hidden lg:overflow-visible">
+  <div
+    class="content-width grid grid-cols-1 items-center gap-8 pt-12 lg:min-h-[clamp(20rem,29cqw,23.75rem)] lg:grid-cols-[.95fr_1.05fr] lg:py-12 xl:py-16"
+  >
+    <address
+      data-motion-reveal="rise"
+      class="relative z-10 not-italic mx-auto lg:mx-0 w-full max-w-[clamp(38.75rem,43.2cqw,49.375rem)] lg:ml-4 rounded-3xl bg-white p-6 shadow-[0_6px_24px_#00000019] sm:p-9 lg:p-6 xl:pl-[5cqw] xl:pr-[clamp(1.5rem,3cqw,3rem)]"
+    >
+      <ul class="contact-list">
+        <li class="contact-row">
+          <div class="contact-icons">
+            <ContactIconLink
+              href={contact.instagram}
+              label="Instagram de Acetato Creativo"
+              src={imageUrl('social-instagram.svg')}
+              width={28}
+              height={28}
+            />
+            <ContactIconLink
+              href={contact.twitter}
+              label="X de Acetato Creativo"
+              src={imageUrl('social-twitter.svg')}
+              width={28}
+              height={28}
+            />
+          </div>
+          <a href={contact.instagram} class="contact-value">acreativo612</a>
+        </li>
+        <li class="contact-row">
+          <div class="contact-icons">
+            <ContactIconLink
+              href={contact.whatsapp}
+              label="Escribir por WhatsApp"
+              src={imageUrl('contact-whatsapp.svg')}
+              width={28}
+              height={28}
+            />
+            <ContactIconLink
+              href={contact.phone}
+              label="Llamar a Acetato Creativo"
+              src={imageUrl('contact-phone.svg')}
+              width={24}
+              height={28}
+            />
+          </div>
+          <a href={contact.phone} class="contact-value">0412 323 8068</a>
+        </li>
+        <li class="contact-row">
+          <div class="contact-icons">
+            <ContactIconLink
+              href={contact.email}
+              label="Enviar correo a Acetato Creativo"
+              src={imageUrl('contact-mail.svg')}
+              width={30}
+              height={28}
+            />
+          </div>
+          <a href={contact.email} class="contact-value"
+            ><span>{emailAccount}<wbr />@{emailDomain}</span></a
+          >
+        </li>
+      </ul>
+    </address>
+    <div
+      data-motion-depth="footer"
+      data-motion-depth-compact="footer"
+      class="footer-art relative justify-self-end -mr-[var(--spacing-page-gutter)] lg:mr-0 lg:absolute lg:bottom-0 lg:right-0 lg:w-[min(49.7%,56.75rem)] pointer-events-none"
+    >
+      <img
+        src={imageUrl('footer-source.webp')}
+        srcset={imageSrcset([
+          ['footer-source-640.webp', 640],
+          ['footer-source.webp', 908],
+        ])}
+        sizes="(min-width: 1024px) min(49.7vw, 908px), (min-width: 640px) 680px, calc(100vw - 2.5rem)"
+        alt="Acetato Creativo · Calidad profesional · RIF J-404149554"
+        width="908"
+        height="785"
+        loading="lazy"
+        class="block w-full"
+      />
+    </div>
+  </div>
+</footer>
+<style>
+  address {
+    container-type: inline-size;
+    --contact-icon-size: clamp(1.75rem, 1.9cqw, 2.125rem);
+    --contact-row-gap: clamp(0.5rem, 1.1cqw, 1.25rem);
+    --contact-row-height: clamp(3rem, 3.4cqw, 3.875rem);
+    font-size: clamp(1rem, 1.5cqw, 1.125rem);
+  }
+  .contact-list {
+    display: grid;
+    gap: var(--contact-row-gap);
+    font-weight: 700;
+  }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .contact-icons {
+    display: grid;
+    grid-template-columns: repeat(2, 3rem);
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .contact-value {
+    display: flex;
+    align-items: center;
+    min-height: var(--contact-row-height);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    transition: color 200ms;
+  }
+  .contact-value:hover {
+    color: var(--color-teal-text);
+  }
+  @media (min-width: 80rem) {
+    address {
+      font-size: var(--text-detail);
+    }
+  }
+  @container (max-width: 15rem) {
+    .contact-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+  @media (max-width: 1023px) {
+    .footer-art {
+      width: min(calc(100% + var(--spacing-page-gutter)), 42.5rem);
+    }
+  }
+  @media (min-width: 1024px) {
+    footer {
+      min-height: clamp(20rem, 29cqw, 33rem);
+    }
+    footer > div {
+      min-height: inherit;
+    }
+    .footer-art {
+      display: flex;
+      align-items: end;
+    }
+    .footer-art img {
+      object-fit: contain;
+      object-position: bottom right;
+    }
+  }
+</style>

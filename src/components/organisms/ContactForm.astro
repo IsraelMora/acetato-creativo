@@ -1,0 +1,119 @@
+---
+import { UserRound, Mail, Phone, MessageSquare } from '@lucide/astro';
+import FormField from '../molecules/FormField.astro';
+import { contact } from '../../data/contact';
+
+const fields = [
+  {
+    id: 'name',
+    label: 'Nombre',
+    type: 'text',
+    icon: UserRound,
+    color: 'text-cyan-brand',
+    autocomplete: 'name',
+  },
+  {
+    id: 'email',
+    label: 'Correo',
+    type: 'email',
+    icon: Mail,
+    color: 'text-pink-brand',
+    autocomplete: 'email',
+  },
+  {
+    id: 'phone',
+    label: 'Teléfono',
+    type: 'tel',
+    icon: Phone,
+    color: 'text-yellow-600',
+    autocomplete: 'tel',
+  },
+] as const;
+---
+
+<form
+  id="contact-form"
+  class="order-last lg:order-first mx-auto w-full max-w-[clamp(23.5rem,26.1cqw,29.8rem)] grid gap-[clamp(1.25rem,1.55cqw,1.8rem)] lg:translate-x-3"
+  action={contact.whatsapp}
+  method="get"
+>
+  {
+    fields.map(({ id, label, type, icon: Icon, color, autocomplete }) => (
+      <FormField {id} {label} {type} {autocomplete} required={id !== 'phone'} maxlength={160}>
+        <Icon slot="icon" size={20} class={color} aria-hidden="true" />
+      </FormField>
+    ))
+  }
+  <FormField id="message" name="text" label="Mensaje" type="textarea" required maxlength={3000}>
+    <MessageSquare slot="icon" size={20} aria-hidden="true" />
+  </FormField>
+  <button
+    type="submit"
+    data-motion-reveal="rise"
+    aria-describedby="form-status"
+    class="contact-submit mx-auto block min-h-12 min-w-[min(16rem,100%)] max-w-full rounded-lg lg:min-w-[min(clamp(17.5rem,19.2cqw,22rem),100%)] px-[min(2rem,8%)] py-3 [overflow-wrap:anywhere] text-action font-bold tracking-wider uppercase shadow-sm transition duration-200 hover:brightness-110 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[.98]"
+    >ENVIA</button
+  >
+  <p id="form-status" class="sr-only" aria-live="polite">
+    Se abrirá WhatsApp con tu consulta lista para enviar.
+  </p>
+</form>
+<style>
+  .contact-submit {
+    background: linear-gradient(100deg, #15edda 0%, #367284 35%, #874387 65%, #f00991 100%);
+    color: white;
+    text-shadow: 0 1px 2px #0007;
+  }
+</style>
+<script>
+  import { buildContactWhatsApp } from '../../lib/contact';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) {
+    form.noValidate = true;
+    const fields = [
+      ...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.form-field'),
+    ];
+    const validate = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const error = document.querySelector<HTMLParagraphElement>(`#${field.id}-error`);
+      let message = '';
+      if (field.required && !field.value.trim()) message = 'Completa este campo.';
+      else if (field.validity.typeMismatch) message = 'Introduce un correo electrónico válido.';
+      else if (!field.validity.valid) message = 'Revisa el valor de este campo.';
+      field.setCustomValidity(message);
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      if (error) {
+        error.textContent = message;
+        error.hidden = !message;
+      }
+      return !message;
+    };
+    fields.forEach((field) =>
+      field.addEventListener('input', () => {
+        field.setCustomValidity('');
+        if (field.hasAttribute('aria-invalid')) validate(field);
+      }),
+    );
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = fields.filter((field) => {
+        field.setCustomValidity('');
+        return !validate(field);
+      });
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+      const data = new FormData(form);
+      const status = document.querySelector('#form-status');
+      if (status) status.textContent = 'Completa el envío de tu consulta en WhatsApp.';
+      window.location.href = buildContactWhatsApp({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        phone: String(data.get('phone') ?? ''),
+        message: String(data.get('text') ?? ''),
+      });
+    });
+  }
+</script>

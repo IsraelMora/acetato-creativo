@@ -1,0 +1,205 @@
+---
+import { imageUrl } from '../../lib/assets';
+import { Menu, X } from '@lucide/astro';
+import { links } from '../../data/navigation';
+---
+
+<header
+  class="sticky top-0 z-30 border-b-[5px] border-ink bg-[#f8f8f8] shadow-[0_2px_6px_#0000000a]"
+>
+  <nav
+    class="content-width flex min-h-16 items-center justify-between gap-[min(1.5rem,4vw)] py-2"
+    aria-label="Navegación principal"
+  >
+    <a href="#inicio" aria-label="Acetato Creativo, inicio" class="min-w-0"
+      ><img
+        src={imageUrl('wordmark.svg')}
+        data-motion-wordmark
+        alt="Acetato Creativo"
+        width="287"
+        height="105"
+        class="w-36 sm:w-40 lg:w-[clamp(9rem,11.5cqw,13.5rem)]"
+      /></a
+    >
+    <button
+      id="menu-toggle"
+      type="button"
+      class="shrink-0 rounded-md p-3 lg:hidden"
+      aria-controls="main-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+      ><Menu class="open-icon" size={28} /><X class="close-icon hidden" size={28} /></button
+    >
+    <ul
+      id="main-menu"
+      class="absolute inset-x-0 top-full hidden flex-col gap-1 border-b border-black/10 bg-white p-5 lg:static lg:flex lg:flex-row lg:items-center lg:gap-8 lg:border-0 lg:bg-transparent lg:p-0 xl:gap-20"
+    >
+      {
+        links.map(({ label, href, icon }) => (
+          <li>
+            <a
+              href={href}
+              class="nav-link flex min-w-0 [overflow-wrap:anywhere] min-h-12 items-center gap-3 px-3 py-3 text-sm lg:text-navigation font-bold tracking-[.12em] uppercase transition-colors hover:text-teal-text lg:flex-col lg:gap-2 lg:px-1"
+            >
+              <img
+                src={imageUrl(`${icon}.svg`)}
+                loading="lazy"
+                alt=""
+                width="30"
+                height="25"
+                class="h-[1.5625rem] w-8 object-contain"
+              />
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <noscript
+    ><style>
+      #menu-toggle {
+        display: none;
+      }
+      #main-menu {
+        display: flex;
+        position: static;
+      }
+      @media (max-width: 63.999rem) {
+        header {
+          position: static !important;
+        }
+        header nav {
+          flex-wrap: wrap;
+          gap: 0.25rem;
+        }
+        #main-menu {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: 100%;
+          max-height: none !important;
+          padding: 0;
+          border: 0;
+          background: transparent;
+        }
+        #main-menu a {
+          padding-inline: 0;
+          gap: 0.5rem;
+          overflow-wrap: anywhere;
+        }
+      }
+    </style></noscript
+  >
+</header>
+<style>
+  header {
+    background-image: var(--paper-image);
+    background-size: var(--paper-width) auto;
+    background-position: center top;
+  }
+  @media (max-width: 63.999rem) {
+    #main-menu {
+      max-height: calc(100dvh - var(--header-height, 7.5rem));
+      overflow-y: auto;
+    }
+  }
+  .nav-link {
+    position: relative;
+  }
+  .nav-link[aria-current='location'] {
+    color: var(--color-teal-text);
+  }
+  .nav-link[aria-current='location']::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 2px;
+    background: var(--color-teal-text);
+    width: 24px;
+  }
+  #menu-toggle[aria-expanded='true'] .open-icon {
+    display: none;
+  }
+  #menu-toggle[aria-expanded='true'] .close-icon {
+    display: block;
+  }
+</style>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+  const menu = document.querySelector<HTMLUListElement>('#main-menu');
+  const header = document.querySelector('header');
+  if (header) {
+    const updateHeight = () => {
+      document.documentElement.style.setProperty(
+        '--header-height',
+        `${header.getBoundingClientRect().height}px`,
+      );
+    };
+    updateHeight();
+    new ResizeObserver(updateHeight).observe(header);
+  }
+  if (toggle && menu) {
+    const close = () => {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+    };
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') close();
+      else {
+        menu.classList.remove('hidden');
+        menu.classList.add('flex');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Cerrar menú');
+      }
+    });
+    const links = [...menu.querySelectorAll<HTMLAnchorElement>('a')];
+    links.forEach((link) =>
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const section = document.querySelector<HTMLElement>(link.hash);
+        close();
+        if (section) {
+          event.preventDefault();
+          if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+          section.focus({ preventScroll: true });
+          section.scrollIntoView({ block: 'start' });
+        }
+      }),
+    );
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', close);
+    document.addEventListener('click', (event) => {
+      if (
+        event.target instanceof Node &&
+        !menu.contains(event.target) &&
+        !toggle.contains(event.target)
+      )
+        close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
+    const sections = links.flatMap((link) => {
+      const section = document.querySelector(link.hash);
+      return section ? [section] : [];
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (!current) return;
+        links.forEach((link) => {
+          if (link.hash === `#${current.target.id}`) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      },
+      { rootMargin: '-18% 0px -55% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

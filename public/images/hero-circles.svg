@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 605 230 245" width="230" height="245"><defs><clipPath clipPathUnits="userSpaceOnUse" id="clipPath35">
+      <path d="M -166.66101,630.92261 H 1204.495 V -4270.3575 H -166.66101 Z" id="path35" />
+    </clipPath>
+    </defs><path id="path33" d="m 0,0 c -13.296,-13.633 -35.132,-13.902 -48.761,-0.61 -13.636,13.299 -13.913,35.136 -0.617,48.768 13.301,13.638 35.134,13.904 48.77,0.605 C 13.021,35.47 13.301,13.638 0,0" style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1" transform="matrix(1.3333333,0,0,-1.3333333,135.54013,756.69627)" />
+    <path id="path34" d="M 0,0 -176.661,172.297" style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1" transform="matrix(1.3333333,0,0,-1.3333333,222.21467,841.23013)" clip-path="url(#clipPath35)" />
+    <path id="path36" d="M 0,0 90.288,92.574" style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1" transform="matrix(1.3333333,0,0,-1.3333333,42.437867,786.30827)" />
+    <path id="path37" d="m 0,0 c -24.929,-25.561 -65.865,-26.073 -91.422,-1.146 -25.564,24.933 -26.076,65.868 -1.147,91.429 24.935,25.566 65.871,26.078 91.435,1.145 C 24.423,66.501 24.935,25.566 0,0" style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1" transform="matrix(1.3333333,0,0,-1.3333333,164.334,784.7796)" />
+    </svg>
