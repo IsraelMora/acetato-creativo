@@ -304,6 +304,40 @@ test('compact parallax stays inside the viewport while the hero photograph zooms
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('presentation waves draw attention without compromising reduced motion or activation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const button = page.getByRole('link', { name: 'Ver presentación corporativa' });
+  await button.scrollIntoViewIfNeeded();
+  const waves = button.locator('[data-presentation-wave]');
+  await expect(button).toHaveAttribute('data-motion-visible', '');
+  await expect(waves).toHaveCount(2);
+  for (const wave of await waves.all()) {
+    await expect(wave).toHaveAttribute('aria-hidden', 'true');
+    await expect(wave).toHaveCSS('pointer-events', 'none');
+    await expect(wave).toHaveCSS('animation-name', 'presentation-wave');
+    await expect(wave).toHaveCSS('animation-iteration-count', '3');
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(button).not.toHaveAttribute('data-motion-visible');
+  for (const wave of await waves.all()) {
+    await expect(wave).toHaveCSS('animation-play-state', 'paused');
+  }
+  await button.scrollIntoViewIfNeeded();
+  await expect(button).toHaveAttribute('data-motion-visible', '');
+  await button.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const wave of await waves.all()) {
+    await expect(wave).toHaveCSS('animation-name', 'none');
+  }
+});
+
 test('the complete presentation button scales around its own center on hover', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });

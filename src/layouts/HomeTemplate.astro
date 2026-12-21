@@ -32,9 +32,30 @@ import Presentation from '../components/organisms/Presentation.astro';
 
 <script>
   import { initNativeEntrances } from '../lib/entrance';
+  import { observeBelowHeader } from '../lib/visibility';
 
   const preference = window.matchMedia('(prefers-reduced-motion: no-preference)');
   initNativeEntrances(preference);
+
+  // Keep the decorative presentation waves paused outside the visible viewport.
+  const loops = [...document.querySelectorAll<HTMLElement>('[data-motion-loop]')];
+  const loopObserver = observeBelowHeader(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-motion-visible', entry.isIntersecting);
+      }
+    },
+    [0],
+  );
+  const updateLoops = () => {
+    loopObserver.disconnect();
+    for (const loop of loops) {
+      loop.removeAttribute('data-motion-visible');
+      if (preference.matches) loopObserver.observe(loop);
+    }
+  };
+  preference.addEventListener('change', updateLoops);
+  updateLoops();
   // The first paint is native CSS. Load scroll choreography when a visitor approaches it.
   const prepareMotion = () => {
     if (!preference.matches) {

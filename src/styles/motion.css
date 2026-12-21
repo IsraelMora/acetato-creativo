@@ -98,6 +98,23 @@
     }
   }
 
+  [data-presentation-wave] {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-cyan-brand);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: presentation-wave 3s ease-out 3 both;
+  }
+  [data-motion-loop]:not([data-motion-visible]) [data-presentation-wave] {
+    animation-play-state: paused;
+  }
+  [data-presentation-wave]:nth-child(2) {
+    border-color: var(--color-pink-brand);
+    animation-delay: 1.5s;
+  }
+
   #corporate-presentation[open] {
     animation: dialogue-enter 320ms var(--ease-emphasized) both;
   }
@@ -111,6 +128,18 @@
     #menu-toggle[aria-expanded='true'] + #main-menu {
       animation: navigation-enter 240ms var(--ease-emphasized) both;
     }
+  }
+}
+
+@keyframes presentation-wave {
+  0% {
+    scale: 1;
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    scale: 1.4;
+    opacity: 0;
   }
 }
 

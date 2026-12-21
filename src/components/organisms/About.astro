@@ -64,11 +64,14 @@ import { imageUrl, imageSrcset } from '../../lib/assets';
       /><a
         href={imageUrl('presentation-1.webp')}
         data-presentation-trigger
+        data-motion-loop
         aria-haspopup="dialog"
         title="Ver presentación corporativa"
         class="presentation-play absolute rounded-full transition-transform duration-300 motion-safe:hover:scale-110 motion-safe:focus-visible:scale-110 focus-visible:ring-2"
         aria-label="Ver presentación corporativa"
       >
+        <span data-presentation-wave aria-hidden="true"></span>
+        <span data-presentation-wave aria-hidden="true"></span>
         <span class="play-art" aria-hidden="true">
           <img
             src={imageUrl('pen-art.webp')}
